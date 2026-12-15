@@ -14,6 +14,7 @@
     --danger:#b3261e; --radius:14px;
   }
   *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
   body{margin:0;font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
   button,input,select,textarea{font:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -80,7 +81,8 @@
   .send-note{border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0 4px}
   .send-note.ok{background:var(--green-soft);color:var(--green)}
   .send-note.warn{background:#fff4e5;color:#8a4b00}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .privacy{display:flex;gap:8px;align-items:flex-start;background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--green);margin:0 0 12px;line-height:1.6}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
   .btn-new{background:var(--white);border:1.5px solid var(--green);color:var(--green);margin:4px}
 
   /* Footer */
@@ -212,6 +214,7 @@
 
     <!-- honeypot: hidden from people, bots tend to fill it -->
     <div class="hp" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy">بياناتك تُستخدم لتنسيق استلام التبرع فقط، ولا تُشارك مع أي جهة أخرى.</span></p>
     <button class="btn btn-primary" id="submitBtn" type="submit" data-i18n="submit">إرسال طلب الاستلام</button>
   </form>
 
@@ -272,6 +275,7 @@ const I18N = {
     website:"الموقع الإلكتروني",instagram:"إنستغرام",x:"إكس",facebook:"فيسبوك",youtube:"يوتيوب",snapchat:"سناب شات",tiktok:"تيك توك",whatsapp:"واتساب",phoneS:"اتصال",email:"البريد",
     waHead:"طلب استلام ملابس مستعملة – مشروع ملابس",
     sending:"جارٍ إرسال الطلب…",sentOk:"✅ وصل طلبك إلى الجمعية وسيتم التواصل معك لتحديد موعد الاستلام.",sentFail:"⚠️ تعذّر الاتصال بالجمعية الآن. حُفظ الطلب على جهازك وسيُعاد إرساله تلقائياً عند فتح الصفحة لاحقاً، ويمكنك إرساله عبر واتساب الآن.",noEndpoint:"⚠️ لم يُربط التطبيق بجدول الجمعية بعد؛ يرجى إرسال الطلب عبر واتساب.",
+    privacy:"بياناتك تُستخدم لتنسيق استلام التبرع فقط، ولا تُشارك مع أي جهة أخرى.",
     hS:"بيت/فيلا",fS:"شقة",rS:"طريق",bS:"مجمع"},
   en:{appName:"Malabis",appSub:"Used Clothes Collection Project",orgName:"The Holy Quran Custody Society",orgLogoPh:"Association logo here",
     s1:"Donor Details",name:"Donor name",optional:"Optional",required:"Required",phone:"Phone number",address:"Address",
@@ -286,6 +290,7 @@ const I18N = {
     website:"Website",instagram:"Instagram",x:"X",facebook:"Facebook",youtube:"YouTube",snapchat:"Snapchat",tiktok:"TikTok",whatsapp:"WhatsApp",phoneS:"Call",email:"Email",
     waHead:"Used-clothes pickup request – Malabis project",
     sending:"Sending your request…",sentOk:"✅ Your request reached the association. They will contact you to arrange the pickup.",sentFail:"⚠️ Couldn't reach the association right now. The request is saved on this device and will be resent automatically next time you open the page — you can also send it via WhatsApp now.",noEndpoint:"⚠️ The app isn't connected to the association's sheet yet; please send the request via WhatsApp.",
+    privacy:"Your details are used only to arrange the pickup of your donation and are not shared with any other party.",
     hS:"House/Villa",fS:"Flat",rS:"Road",bS:"Block"}
 };
 
