@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f5b46">
+<meta name="description" content="طلب استلام الملابس المستعملة – جمعيّة خدمة القرآن الكريم">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملابس">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ملابس | مشروع جمع الملابس المستعملة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -90,6 +100,14 @@
   .btn-new{background:var(--white);border:1.5px solid var(--green);color:var(--green);margin:4px}
 
   /* Footer */
+  .install{display:none;max-width:720px;margin:0 auto 18px;padding:0 16px}
+  .install.show{display:block}
+  .install .box{position:relative;display:flex;align-items:center;gap:12px;background:var(--gold-soft);border:1px solid #e8d6ae;border-radius:var(--radius);padding:12px 14px;padding-inline-end:38px}
+  .install img{width:44px;height:44px;border-radius:10px;flex:none;background:#fff}
+  .install p{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
+  .install b{color:var(--green)}
+  .install .ibtn{margin-top:6px;background:var(--green);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+  .install .x{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
   footer{background:var(--green);color:#fff;padding:22px 0;border-top:4px solid var(--gold)}
   footer h3{margin:0 0 10px;font-size:16px;text-align:center}
   .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -241,6 +259,17 @@
   </section>
 </main>
 
+<aside class="install" id="installBox" aria-live="polite">
+  <div class="box">
+    <img src="icon-192.png" alt="">
+    <div>
+      <p id="installText"></p>
+      <button class="ibtn" id="installBtn" type="button" hidden data-i18n="installBtn">تثبيت التطبيق</button>
+    </div>
+    <button class="x" id="installClose" type="button" aria-label="إغلاق">×</button>
+  </div>
+</aside>
+
 <footer>
   <div class="wrap">
     <h3 data-i18n="contact">تواصل معنا</h3>
@@ -287,7 +316,8 @@ const I18N = {
     waHead:"طلب استلام ملابس مستعملة – مشروع ملابس",
     sending:"جارٍ إرسال الطلب…",sentOk:"✅ وصل طلبك إلى الجمعية وسيتم التواصل معك لتحديد موعد الاستلام.",sentFail:"⚠️ تعذّر الاتصال بالجمعية الآن. حُفظ الطلب على جهازك وسيُعاد إرساله تلقائياً عند فتح الصفحة لاحقاً، ويمكنك إرساله عبر واتساب الآن.",noEndpoint:"⚠️ لم يُربط التطبيق بجدول الجمعية بعد؛ يرجى إرسال الطلب عبر واتساب.",
     privacy:"بياناتك تُستخدم لتنسيق استلام التبرع فقط، ولا تُشارك مع أي جهة أخرى.",
-    hS:"منزل/فيلا",fS:"شقة",rS:"طريق",bS:"مجمع"},
+    hS:"منزل/فيلا",fS:"شقة",rS:"طريق",bS:"مجمع",
+    installBtn:"تثبيت التطبيق",installAndroid:"ثبّت تطبيق <b>ملابس</b> على جوالك ليصبح الوصول إليه أسهل.",installIos:"لتثبيت تطبيق <b>ملابس</b> على جوالك: اضغط زر المشاركة <b>⬆️</b> أسفل الشاشة، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.",installOther:"يمكنك تثبيت <b>ملابس</b> على جوالك من قائمة المتصفّح ⋮ ثم <b>«إضافة إلى الشاشة الرئيسية»</b>."},
   en:{appName:"Malabis",appSub:"Used Clothes Collection Project",orgName:"The Holy Quran Custody Society",orgLogoPh:"Association logo here",
     s1:"Donor Details",name:"Donor name",optional:"Optional",required:"Required",phone:"Phone number",address:"Address",
     house:"House / Villa No.",flat:"Flat No.",road:"Road No.",block:"Block No.",area:"Area name",
@@ -302,7 +332,8 @@ const I18N = {
     waHead:"Used-clothes pickup request – Malabis project",
     sending:"Sending your request…",sentOk:"✅ Your request reached the association. They will contact you to arrange the pickup.",sentFail:"⚠️ Couldn't reach the association right now. The request is saved on this device and will be resent automatically next time you open the page — you can also send it via WhatsApp now.",noEndpoint:"⚠️ The app isn't connected to the association's sheet yet; please send the request via WhatsApp.",
     privacy:"Your details are used only to arrange the pickup of your donation and are not shared with any other party.",
-    hS:"House/Villa",fS:"Flat",rS:"Road",bS:"Block"}
+    hS:"House/Villa",fS:"Flat",rS:"Road",bS:"Block",
+    installBtn:"Install app",installAndroid:"Install the <b>Malabis</b> app on your phone for quicker access.",installIos:"To install <b>Malabis</b> on your phone: tap the Share button <b>⬆️</b> at the bottom, then choose <b>“Add to Home Screen”</b>.",installOther:"You can install <b>Malabis</b> from your browser menu ⋮ → <b>“Add to Home Screen”</b>."}
 };
 
 const ICONS = {
@@ -500,6 +531,36 @@ $("yr").textContent = new Date().getFullYear();
 renderLogo();
 applyLang();
 flushPending();
+
+/* ---- Install as an app (PWA) ---- */
+const installState = { prompt:null, mode:null };
+function renderInstall(){
+  const box = $("installBox");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone || localStorage.getItem("malabis_install_hide") === "1" || !installState.mode){ box.classList.remove("show"); return; }
+  $("installText").innerHTML = t(installState.mode === "prompt" ? "installAndroid" : installState.mode === "ios" ? "installIos" : "installOther");
+  $("installBtn").hidden = installState.mode !== "prompt";
+  box.classList.add("show");
+}
+(function(){
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const mobile = ios || /Android|Mobi/i.test(ua);
+  if (ios) installState.mode = "ios";
+  else if (mobile) installState.mode = "other";   // replaced by the real button if the browser offers it
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installState.prompt = e; installState.mode = "prompt"; renderInstall(); });
+  window.addEventListener("appinstalled", () => { installState.mode = null; renderInstall(); });
+  $("installBtn").addEventListener("click", async () => {
+    if (!installState.prompt) return;
+    installState.prompt.prompt();
+    try { await installState.prompt.userChoice; } catch(_){}
+    installState.prompt = null; installState.mode = null; renderInstall();
+  });
+  $("installClose").addEventListener("click", () => { localStorage.setItem("malabis_install_hide","1"); renderInstall(); });
+  $("langBtn").addEventListener("click", renderInstall);
+  renderInstall();
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
 </script>
 </body>
 </html>
