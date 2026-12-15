@@ -33,6 +33,9 @@
   .logo-placeholder{color:var(--green);font-size:11px;font-weight:700;padding:6px;border:2px dashed var(--gold);border-radius:12px;width:86%;height:86%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
   .titles h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:.5px}
   .titles .sub{margin:0;font-size:clamp(14px,2.6vw,17px);opacity:.95}
+  .license{margin:8px 0 0;font-size:clamp(11px,2.2vw,13px);opacity:.9;line-height:1.6}
+  .license bdi{display:block;white-space:nowrap}
+  .license .sep{display:none}
   .titles .org{margin:8px auto 0;display:inline-block;background:var(--gold);color:#2b220a;font-weight:700;border-radius:999px;padding:3px 16px;font-size:clamp(13px,2.4vw,16px)}
 
   main{padding:22px 0 30px}
@@ -82,6 +85,7 @@
   .send-note.ok{background:var(--green-soft);color:var(--green)}
   .send-note.warn{background:#fff4e5;color:#8a4b00}
   .privacy{display:flex;gap:8px;align-items:flex-start;background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--green);margin:0 0 12px;line-height:1.6}
+  label > span[data-i18n]:first-child::after, label[data-i18n]::after, .colon::after{content:":"}
   .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
   .btn-new{background:var(--white);border:1.5px solid var(--green);color:var(--green);margin:4px}
 
@@ -101,6 +105,11 @@
     .logo-box{width:64px;height:64px;border-radius:14px}
     .logo-placeholder{font-size:9px}
   }
+  @media (max-width:380px){
+    .brand{grid-template-columns:52px minmax(0,1fr) 52px;gap:6px}
+    .logo-box{width:52px;height:52px;border-radius:12px}
+    .titles .org{padding:3px 10px}
+  }
 </style>
 </head>
 <body>
@@ -118,6 +127,7 @@
         <h1 data-i18n="appName">ملابس</h1>
         <p class="sub" data-i18n="appSub">مشروع جمع الملابس المستعملة</p>
         <span class="org" data-i18n="orgName">جمعيّة خدمة القرآن الكريم</span>
+        <p class="license" dir="rtl"><bdi>ترخيص رقم ٩/ج/ع ث أج لسنة ١٤٢٥ه - ٢٠٠٤م</bdi> <span class="sep">|</span> <bdi>رقم المنشأة: ٧٣٣٠٢٩٠١</bdi></p>
       </div>
 
       <!-- LEFT: project logo (original SVG) -->
@@ -151,16 +161,16 @@
           <input id="name" name="name" autocomplete="name">
         </div>
         <div class="full">
-          <label for="phone"><span data-i18n="phone">رقم الهاتف</span><span class="tag req" data-i18n="required">إجباري</span></label>
+          <label for="phone"><span data-i18n="phone">رقم الهاتف</span><span class="tag req" data-i18n="required">مطلوب</span></label>
           <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+973 3xxxxxxx">
           <div class="err" id="phoneErr"></div>
         </div>
       </div>
 
-      <h2 style="margin-top:10px;font-size:17px"><span data-i18n="address">العنوان</span></h2>
+      <h2 style="margin-top:10px;font-size:17px"><span data-i18n="address" class="colon">العنوان</span></h2>
       <div class="grid">
         <div>
-          <label for="house" data-i18n="house">رقم البيت / الفيلا</label>
+          <label for="house" data-i18n="house">رقم المنزل / الفيلا</label>
           <input id="house" name="house" inputmode="numeric">
         </div>
         <div>
@@ -181,7 +191,7 @@
         </div>
       </div>
 
-      <h2 style="margin-top:10px;font-size:17px"><span data-i18n="location">الموقع (اللوكيشن)</span></h2>
+      <h2 style="margin-top:10px;font-size:17px"><span data-i18n="location" class="colon">الموقع (اللوكيشن)</span><span class="tag req" data-i18n="required">مطلوب</span></h2>
       <div class="loc-row">
         <button type="button" class="btn btn-outline" id="locBtn">📍 <span data-i18n="getLoc">تحديد موقعي الحالي</span></button>
         <span class="loc-status" id="locStatus"></span>
@@ -189,13 +199,14 @@
       <div style="margin-top:10px">
         <input id="mapLink" name="mapLink" placeholder="" data-i18n-ph="mapPh" dir="ltr">
         <div class="hint" data-i18n="mapHint">أو الصق رابط الموقع من خرائط جوجل</div>
+        <div class="err" id="locErr"></div>
       </div>
     </section>
 
     <!-- Section 2 -->
     <section class="card">
       <h2><span class="step">٢</span><span data-i18n="s2">اختر المشروع القرآني الذي تود التبرع له</span></h2>
-      <label for="project"><span data-i18n="project">المشروع</span><span class="tag req" data-i18n="required">إجباري</span></label>
+      <label for="project"><span data-i18n="project">المشروع</span><span class="tag req" data-i18n="required">مطلوب</span></label>
       <select id="project" name="project">
         <option value="" data-i18n="choose">— اختر المشروع —</option>
         <option value="print" data-i18n="p1">طباعة المصحف</option>
@@ -263,20 +274,20 @@ const CONFIG = {
 
 const I18N = {
   ar:{appName:"ملابس",appSub:"مشروع جمع الملابس المستعملة",orgName:"جمعيّة خدمة القرآن الكريم",orgLogoPh:"ضع شعار الجمعية هنا",
-    s1:"بيانات المتبرع",name:"اسم المتبرع",optional:"اختياري",required:"إجباري",phone:"رقم الهاتف",address:"العنوان",
-    house:"رقم البيت / الفيلا",flat:"رقم الشقة",road:"رقم الطريق",block:"رقم المجمع",area:"اسم المنطقة",
+    s1:"بيانات المتبرع",name:"اسم المتبرع",optional:"اختياري",required:"مطلوب",phone:"رقم الهاتف",address:"العنوان",
+    house:"رقم المنزل / الفيلا",flat:"رقم الشقة",road:"رقم الطريق",block:"رقم المجمع",area:"اسم المنطقة",
     location:"الموقع (اللوكيشن)",getLoc:"تحديد موقعي الحالي",mapPh:"https://maps.google.com/...",mapHint:"أو الصق رابط الموقع من خرائط جوجل",
     s2:"اختر المشروع القرآني الذي تود التبرع له",project:"المشروع",choose:"— اختر المشروع —",
     p1:"طباعة المصحف",p2:"كفالة حافظ القرآن",p3:"كفالة معلم القرآن",p4:"دعم مراكز تعليم القرآن الكريم",
     submit:"إرسال طلب الاستلام",thanks:"شكراً لك! تم استلام طلبك",refLbl:"رقم الطلب",sendWa:"إرسال الطلب عبر واتساب",newReq:"طلب جديد",
-    contact:"تواصل معنا",errPhone:"يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل)",errProject:"يرجى اختيار المشروع",
+    contact:"تواصل معنا",errPhone:"يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل)",errProject:"يرجى اختيار المشروع",errLoc:"يرجى تحديد موقعك أو لصق رابط الموقع",
     locting:"جارٍ تحديد الموقع…",locOk:"تم تحديد الموقع",locView:"عرض على الخريطة",locFail:"تعذّر تحديد الموقع، يرجى لصق الرابط يدوياً",locNo:"المتصفح لا يدعم تحديد الموقع",
     waMissing:"لم يُضبط رقم واتساب الجمعية بعد",donor:"المتبرع",anon:"فاعل خير",mapLbl:"الموقع",
     website:"الموقع الإلكتروني",instagram:"إنستغرام",x:"إكس",facebook:"فيسبوك",youtube:"يوتيوب",snapchat:"سناب شات",tiktok:"تيك توك",whatsapp:"واتساب",phoneS:"اتصال",email:"البريد",
     waHead:"طلب استلام ملابس مستعملة – مشروع ملابس",
     sending:"جارٍ إرسال الطلب…",sentOk:"✅ وصل طلبك إلى الجمعية وسيتم التواصل معك لتحديد موعد الاستلام.",sentFail:"⚠️ تعذّر الاتصال بالجمعية الآن. حُفظ الطلب على جهازك وسيُعاد إرساله تلقائياً عند فتح الصفحة لاحقاً، ويمكنك إرساله عبر واتساب الآن.",noEndpoint:"⚠️ لم يُربط التطبيق بجدول الجمعية بعد؛ يرجى إرسال الطلب عبر واتساب.",
     privacy:"بياناتك تُستخدم لتنسيق استلام التبرع فقط، ولا تُشارك مع أي جهة أخرى.",
-    hS:"بيت/فيلا",fS:"شقة",rS:"طريق",bS:"مجمع"},
+    hS:"منزل/فيلا",fS:"شقة",rS:"طريق",bS:"مجمع"},
   en:{appName:"Malabis",appSub:"Used Clothes Collection Project",orgName:"The Holy Quran Custody Society",orgLogoPh:"Association logo here",
     s1:"Donor Details",name:"Donor name",optional:"Optional",required:"Required",phone:"Phone number",address:"Address",
     house:"House / Villa No.",flat:"Flat No.",road:"Road No.",block:"Block No.",area:"Area name",
@@ -284,7 +295,7 @@ const I18N = {
     s2:"Choose the Quran project you wish to support",project:"Project",choose:"— Select a project —",
     p1:"Printing the Mushaf",p2:"Sponsoring a Quran memorizer (Hafiz)",p3:"Sponsoring a Quran teacher",p4:"Supporting Quran teaching centers",
     submit:"Submit pickup request",thanks:"Thank you! Your request has been received",refLbl:"Request No.",sendWa:"Send request via WhatsApp",newReq:"New request",
-    contact:"Contact us",errPhone:"Please enter a valid phone number (at least 8 digits)",errProject:"Please choose a project",
+    contact:"Contact us",errPhone:"Please enter a valid phone number (at least 8 digits)",errProject:"Please choose a project",errLoc:"Please share your location or paste a map link",
     locting:"Getting location…",locOk:"Location captured",locView:"View on map",locFail:"Couldn't get location — please paste a link",locNo:"Geolocation isn't supported by this browser",
     waMissing:"The association's WhatsApp number hasn't been set yet",donor:"Donor",anon:"Anonymous",mapLbl:"Location",
     website:"Website",instagram:"Instagram",x:"X",facebook:"Facebook",youtube:"YouTube",snapchat:"Snapchat",tiktok:"TikTok",whatsapp:"WhatsApp",phoneS:"Call",email:"Email",
@@ -326,6 +337,7 @@ function applyLang(){
   if (lastReq){ renderSummary(lastReq); renderNote(); }
   if ($("phoneErr").textContent) $("phoneErr").textContent = t("errPhone");
   if ($("projectErr").textContent) $("projectErr").textContent = t("errProject");
+  if ($("locErr").textContent) $("locErr").textContent = t("errLoc");
 }
 
 function renderLogo(){
@@ -357,7 +369,7 @@ $("locBtn").addEventListener("click", ()=>{
   if (!navigator.geolocation){ $("locStatus").textContent = t("locNo"); return; }
   $("locStatus").textContent = t("locting");
   navigator.geolocation.getCurrentPosition(
-    p => { coords = {lat:+p.coords.latitude.toFixed(6), lng:+p.coords.longitude.toFixed(6)}; $("mapLink").value = mapsUrl(); showLoc(); },
+    p => { coords = {lat:+p.coords.latitude.toFixed(6), lng:+p.coords.longitude.toFixed(6)}; $("mapLink").value = mapsUrl(); clearLocErr(); showLoc(); },
     () => { $("locStatus").textContent = t("locFail"); },
     {enableHighAccuracy:true, timeout:15000}
   );
@@ -369,6 +381,8 @@ function syncCards(){
 }
 $("project").addEventListener("change", ()=>{ syncCards(); $("project").classList.remove("invalid"); $("projectErr").textContent=""; });
 document.querySelectorAll(".proj").forEach(c=>c.addEventListener("click",()=>{ $("project").value=c.dataset.v; $("project").dispatchEvent(new Event("change")); }));
+function clearLocErr(){ $("mapLink").classList.remove("invalid"); $("locErr").textContent=""; }
+$("mapLink").addEventListener("input", clearLocErr);
 $("phone").addEventListener("input", ()=>{ $("phone").classList.remove("invalid"); $("phoneErr").textContent=""; });
 
 function normDigits(s){ return s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)); }
@@ -413,6 +427,7 @@ $("donForm").addEventListener("submit", async e=>{
   const digits = phone.replace(/\D/g,"");
   let ok = true;
   if (digits.length < 8 || digits.length > 15){ $("phone").classList.add("invalid"); $("phoneErr").textContent = t("errPhone"); ok=false; }
+  if (!$("mapLink").value.trim()){ $("mapLink").classList.add("invalid"); $("locErr").textContent = t("errLoc"); ok=false; }
   if (!$("project").value){ $("project").classList.add("invalid"); $("projectErr").textContent = t("errProject"); ok=false; }
   if (!ok){ document.querySelector(".invalid").focus(); return; }
 
